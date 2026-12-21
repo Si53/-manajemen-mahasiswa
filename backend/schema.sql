@@ -1,0 +1,9 @@
+CREATE TABLE IF NOT EXISTS mahasiswa (
+    id SERIAL PRIMARY KEY,
+    nim VARCHAR(20) UNIQUE NOT NULL,
+    nama VARCHAR(100) NOT NULL,
+    program_studi VARCHAR(100) NOT NULL,
+    semester INTEGER NOT NULL CHECK (semester > 0),
+    email VARCHAR(150) UNIQUE NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
