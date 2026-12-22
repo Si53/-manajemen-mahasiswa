@@ -143,6 +143,19 @@ app.post('/mahasiswa', async (req, res) => {
       [nim, nama, program_studi, semester, email]
     );
 
+    // Menghapus cache setelah mahasiswa berhasil ditambahkan
+    // Menghapus cache setelah mahasiswa berhasil ditambahkan
+    try {
+      const deleted = await redis.del('mahasiswa:all');
+
+      if (deleted > 0) {
+        console.log('Cache mahasiswa berhasil dihapus');
+      } else {
+        console.log('Cache mahasiswa tidak tersedia');
+      }
+    } catch (error) {
+      console.error('Gagal menghapus cache:', error.message);
+    }
     res.status(201).json({
       message: 'Mahasiswa berhasil ditambahkan',
       data: result.rows[0]
